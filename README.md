@@ -81,7 +81,7 @@ cd backend
 python -m venv venv
 source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r requirements.txt
-cp .env.example .env            # Configure DATABASE_URL, GEMINI_API_KEY
+cp .env.example .env            # Configure DATABASE_URL, JWT_SECRET_KEY, GEMINI_API_KEY
 uvicorn app.main:app --reload
 ```
 
@@ -110,6 +110,10 @@ The frontend runs on `http://localhost:4200` and the backend on `http://localhos
 Production API URL is configured in `src/environments/environment.prod.ts`.
 
 ---
+
+## Security and deployment readiness
+
+Use a unique, random `JWT_SECRET_KEY` (at least 32 characters), configured server-side. Wallet login requires a signed challenge; the legacy unsigned login is disabled. Before any external deployment, verify domain/chain binding and distributed nonce consumption, account ownership on API routes, and smart-contract authorization. This is a testnet prototype; do not use real funds or production credentials.
 
 ## Deployment
 

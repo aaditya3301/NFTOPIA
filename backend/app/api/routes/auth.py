@@ -93,5 +93,4 @@ async def verify_siwe(request: SIWEVerifyRequest):
 
 @router.post("/wallet/login")
 async def wallet_login(request: WalletLoginRequest):
-    token = create_access_token(request.wallet_address)
-    return {"access_token": token, "token_type": "bearer", "wallet": request.wallet_address.lower()}
+    raise HTTPException(status_code=410, detail="Use signed wallet authentication")

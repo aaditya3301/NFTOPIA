@@ -3,13 +3,15 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
     APP_NAME: str = "AgentForge"
-    DEBUG: bool = True
+    DEBUG: bool = False
     API_PREFIX: str = "/api"
 
     DATABASE_URL: str = "postgresql+asyncpg://forge:forgepass@localhost:5432/agentforge"
 
     def __init__(self, **values):
         super().__init__(**values)
+        if len(self.JWT_SECRET_KEY) < 32 or self.JWT_SECRET_KEY == 'change-this-in-prod':
+            raise ValueError('Configure a strong JWT_SECRET_KEY of at least 32 characters')
         if self.DATABASE_URL.startswith("postgres://"):
             self.DATABASE_URL = self.DATABASE_URL.replace("postgres://", "postgresql+asyncpg://", 1)
         elif self.DATABASE_URL.startswith("postgresql://") and "+asyncpg" not in self.DATABASE_URL:
@@ -38,7 +40,7 @@ class Settings(BaseSettings):
     CELERY_BROKER_URL: str = "redis://localhost:6379/1"
     CELERY_RESULT_BACKEND: str = "redis://localhost:6379/2"
 
-    JWT_SECRET_KEY: str = "change-this-in-prod"
+    JWT_SECRET_KEY: str
     JWT_ALGORITHM: str = "HS256"
     JWT_EXPIRE_MINUTES: int = 10080
 
